@@ -21,11 +21,12 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          unzip -o learn-ar-specs-wise.zip -d _site
+          unzip -o knotwise-specs.zip -d _site
+          if [ -f knotwise-motion.zip ]; then unzip -o knotwise-motion.zip -d _site; fi
+          if [ -f knotwise-sleek3d.zip ]; then unzip -o knotwise-sleek3d.zip -d _site; fi
           rm -rf _site/__MACOSX
-          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then d=$(dirname "$inner"); cp -a "$d"/. _site/; fi; fi
           test -f _site/index.html
-          perl -0777 -i -pe 's{</body>}{<footer style="padding:24px;text-align:center;font:14px system-ui,sans-serif"><a href="mailto:stillj046\@gmail.com">stillj046\@gmail.com</a></footer></body>}i unless /stillj046\@gmail\.com/' _site/index.html
+          if ! grep -q 'stillj046@gmail.com' _site/index.html; then perl -0777 -i -pe 's{</body>}{<footer style="padding:24px;text-align:center;font:14px system-ui,sans-serif"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer></body>}i' _site/index.html; fi
           grep -q 'stillj046@gmail.com' _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
