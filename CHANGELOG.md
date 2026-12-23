@@ -1,0 +1,59 @@
+# Changelog
+
+## 2026-12-23, universal build pass
+
+Research first. Found a direct lane competitor, Knot Master AR on Devpost
+from November 2026, plus phone knot apps with 250 to 450 plus knots in 3D.
+Knotwise now pitches coaching your own rope, not copying a floating model.
+
+Added, all real in the browser simulation:
+
+- Job based knot picker. Five jobs, each maps to a knot with a reason.
+- Weak step drill. Misses are recorded per move across runs. The drill asks
+  only the moves you miss, worst first, from memory.
+- Final inspection checklist per knot, three visible checks each, with what
+  a failed check means. The knot counts only when all three are seen.
+- Left hand mirror that flips the drawing and swaps left and right in the
+  instruction words.
+- Read aloud through speech synthesis. Voice commands through browser
+  speech recognition where available, honest fallback where not. Voice
+  words: one, two, three, hint, read, mirror, restart.
+- Keyboard control. 1, 2, 3 pick a move, H for hint, R to restart.
+- Session timer shown in the coach card and in the finish summary.
+- Saved progress in localStorage. Mastery, missed moves and runs survive a
+  reload, with reset and a practice log JSON download.
+- Interactive SPECS target planner. Distance and size sliders judged by the
+  same tested targetCheck function.
+- Proof, sample, not yet section on the page, plus a plain statement of how
+  this differs from a floating 3D knot model.
+- Dynamic band facts that follow the selected knot.
+
+Fixed:
+
+- A render bug from this pass that left the instruction blank. Caught by a
+  headless browser console check, fixed, and re-verified.
+- Removed a rope trace animation that could leave the rope invisible in a
+  screenshot or a paused demo frame.
+
+Verified:
+
+- 20 automated tests pass, up from 12. New tests cover job picking, weak
+  steps, the drill, final inspection, voice parsing, mirror wording,
+  elapsed formatting and the practice log.
+- Headless click through: job pick to clove hitch, a wrong move diagnosed,
+  full knot finished at 375 of 400, all three checks ticked, weak step
+  recorded, progress saved, drill opened on the missed move, menu opened
+  with hamburger to X state and aria-expanded true.
+- Fresh screenshots at 1440 px and 390 px, inspected visually.
+- No em dash or en dash anywhere in the project text.
+
+Still not done, and not claimed: registration, the Devpost Learn skill
+pack, Lens Studio, CLAD, rope or hand tracking, preview video, submission.
+## Super cycle, 23 December 2026
+
+- Rope maths and load check depth page: tail length, efficiency derating,
+  load margin verdicts that refuse thin setups.
+- Spaced review schedule from mastery and a per step anchor plan checked
+  against SPECS target minimums.
+- Depth page in the hamburger menu, words with arrows, lines closed and
+  X open. Tests up to 23. Still a simulation, no Lens claimed.

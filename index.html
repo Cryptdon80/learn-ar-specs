@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-sleek="knot" data-mechanism="spectral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knotwise. Tie the knot, keep both hands.</title>
+<meta name="description" content="A SPECS Lens concept that coaches knot tying in place, one instruction at a time, while both hands stay on the rope.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="sleek-3d.css"><style>:root{--sleek-accent:#84cc16}</style><link rel="stylesheet" href="fintech.css">
+<link rel="stylesheet" href="nav-variety.css">
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Knotwise home">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 22c6-10 14-14 20-12-1 6-6 12-14 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6 22l-1 5M26 10l1-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>Knotwise</span>
+  </a>
+  <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#try">Try the coach card <span aria-hidden="true">&rarr;</span></a>
+    <a href="#why">Why glasses <span aria-hidden="true">&rarr;</span></a>
+    <a href="#lessons">Lessons and mastery <span aria-hidden="true">&rarr;</span></a>
+    <a href="#build">Lens Studio build plan <span aria-hidden="true">&rarr;</span></a>
+    <a href="#proof">Proof, sample, not yet <span aria-hidden="true">&rarr;</span></a>
+    <a href="#depth">Rope maths and review <span aria-hidden="true">&rarr;</span></a>
+    <a href="#limits">Honest limits <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Learn AR with SPECS concept prototype</p>
+      <h1>Tie the knot.<br>Keep both<br>hands.</h1>
+      <p class="lede">Knotwise is a SPECS Lens concept for sailors, climbers, anglers and campers. One instruction sits on the rope itself. You tie, you glance, you tie the next move. No phone in a wet hand, no video to scrub with rope between your fingers.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#try">Try the coach card</a>
+        <a class="btn ghost" href="#build">See how it becomes a Lens</a>
+      </div>
+      <ul class="facts">
+        <li><strong>3</strong><span>knots: bowline, figure eight, clove hitch</span></li>
+        <li><strong>1</strong><span>instruction on screen at a time, by design</span></li>
+        <li><strong>0</strong><span>hands needed for the phone you are not holding</span></li>
+      </ul>
+    </div>
+
+    <div id="try" class="coach-card" aria-label="Simulated SPECS coach card">
+      <div class="coach-head">
+        <span class="coach-live"><span class="dot" aria-hidden="true"></span>Simulated Lens view</span>
+        <span class="lens-score"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l2.5 5.3 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="score">0</span> pts</span>
+      </div>
+
+      <div class="job-picker">
+        <p class="job-label">Start with the job, not the knot name</p>
+        <div id="jobPicker" class="job-row" role="group" aria-label="What are you tying for"></div>
+        <p id="jobReason" class="job-reason" role="status"></p>
+      </div>
+
+      <div class="controls" role="group" aria-label="Lesson controls">
+        <div class="control-group" id="lessonPicker" role="group" aria-label="Choose a knot"></div>
+        <div class="control-group" role="group" aria-label="Mode">
+          <button class="seg active" data-mode="learn" type="button">Learn</button>
+          <button class="seg" data-mode="quiz" type="button">Quiz me</button>
+        </div>
+      </div>
+
+      <div class="lens-top">
+        <span id="lensLesson" class="lens-tag">Bowline</span>
+        <span id="lensMode" class="lens-tag dim">Learn mode</span>
+        <span id="streakLabel" class="lens-tag dim">Streak 0</span>
+        <span id="timerLabel" class="lens-tag dim">0 sec</span>
+      </div>
+
+      <div class="scene">
+        <svg id="ropeSvg" viewBox="0 0 360 240" role="img" aria-label="Rope diagram for the current step">
+          <defs>
+            <linearGradient id="ropeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fdf6e3"/><stop offset="1" stop-color="#d9c48f"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="180" cy="208" rx="150" ry="16" fill="rgba(0,0,0,.4)"/>
+          <path id="ropePath" d="" fill="none" stroke="url(#ropeGrad)" stroke-width="13" stroke-linecap="round"/>
+          <path id="ropePath2" d="" fill="none" stroke="#a98f57" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+          <circle id="anchorRing" cx="180" cy="110" r="26" fill="none" stroke="#9fe870" stroke-width="3"/>
+          <circle id="anchorDot" cx="180" cy="110" r="5" fill="#9fe870"/>
+          <text id="anchorLabel" x="180" y="66" text-anchor="middle" class="svg-label">Small loop</text>
+          <text x="52" y="196" class="svg-dim">Standing line</text>
+          <text x="252" y="196" class="svg-dim">Working end</text>
+        </svg>
+      </div>
+
+      <div class="instruction-card">
+        <div class="progress-row">
+          <span id="stepLabel">Step 1 of 5</span>
+          <span class="hint-cost">Hint costs 30 pts</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p id="instruction" class="instruction"></p>
+        <p id="detail" class="detail"></p>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div id="choices" class="choices"></div>
+        <div class="card-actions">
+          <button id="hintBtn" class="btn small lime" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Hint
+          </button>
+          <button id="restartBtn" class="btn small ghost" type="button">Restart knot</button>
+          <button id="mirrorBtn" class="btn small ghost" type="button" aria-pressed="false">Left hand mirror</button>
+          <button id="readBtn" class="btn small ghost" type="button">Read it aloud</button>
+          <button id="voiceBtn" class="btn small ghost" type="button" aria-pressed="false">Voice commands</button>
+        </div>
+        <p id="voiceStatus" class="voice-status" role="status">Keys 1, 2, 3 pick a move. H is a hint. Voice words: one, two, three, hint, read, mirror, restart.</p>
+        <div id="drillBox" class="drill" hidden>
+          <p class="drill-title">Weak step drill</p>
+          <p id="drillNote"></p>
+          <button id="drillBtn" class="btn small lime" type="button">Drill the moves I miss</button>
+        </div>
+        <div id="completeBox" class="complete" hidden>
+          <p id="gradeLabel" class="grade"></p>
+          <p id="gradeNote"></p>
+          <p id="summaryLine" class="summary-line"></p>
+          <div class="checklist">
+            <p class="checklist-title">Now inspect your own knot. Tick only what you can actually see.</p>
+            <div id="checkList"></div>
+            <p id="checkStatus" class="check-status" role="status"></p>
+          </div>
+          <button id="nextBtn" class="btn primary" type="button">Practice the recommended knot</button>
+        </div>
+      </div>
+      <p class="lens-foot">Working simulation of the Lens logic, not a Lens Studio build. In the Lens, black renders transparent, so light elements sit directly on the room.</p>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="What is true about this prototype">
+    <article>
+      <span class="trust-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <h3>Simulated, said out loud</h3>
+      <p>The coach card above runs the real lesson engine in your browser. It is not a Lens and no SPECS hardware was used. We label it, every time.</p>
+    </article>
+    <article>
+      <span class="trust-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>One instruction, then a check</h3>
+      <p>A queue, never a stack of cards. Every knot ends with a check you can see: bowline tail inside the loop, figure eight lobes even, clove hitch X on the post.</p>
+    </article>
+    <article>
+      <span class="trust-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1c-2.8 0-4.5-1.2-6-4L3.6 12c-.4-1 .8-2 1.7-1.4L7 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>Hands stay on the rope</h3>
+      <p>Both hands are the lesson. Advance by pinch when a hand is free, or by voice with a short word like next, hint, or check. A phone would need a third hand.</p>
+    </article>
+  </section>
+
+  <section class="band">
+    <h2>Never scrub a video with wet hands again</h2>
+    <p>The instruction lives on the rope, about 60 to 110 cm away, slightly below eye level. Nothing floats in the centre of your vision while you are trying to see a crossing.</p>
+    <div class="band-actions">
+      <a class="btn dark" href="#try">Try the coach card</a>
+      <a class="band-link" href="#why">Why this belongs on glasses</a>
+    </div>
+    <div class="band-strip" aria-label="Lesson facts">
+      <div><span>Knot</span><strong id="bandKnot">Bowline</strong></div>
+      <div><span>Steps</span><strong id="bandSteps">5 moves</strong></div>
+      <div><span>Hint</span><strong>30 pts</strong></div>
+      <div><span>Final check</span><strong>3 visible signs</strong></div>
+    </div>
+  </section>
+
+  <section id="why" class="section">
+    <div class="section-head">
+      <h2>Why this belongs on glasses, not a phone</h2>
+      <p>The hackathon brief warns against a website floating in front of your face. Knotwise only works because the glasses share your view, draw in the world, and leave your body free.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>It shares your view</h3>
+        <p>The ring sits on the loop you just made, not on a diagram of someone else's rope. In the Lens build, hand and rope position drive which anchor lights up. In this prototype, the anchor moves step by step so you can judge the idea.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>It draws in the world</h3>
+        <p>Instruction, anchor and check all live at the rope, about 60 to 110 cm away, slightly below eye level. Nothing floats in the centre of your vision while you are trying to see a crossing.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1c-2.8 0-4.5-1.2-6-4L3.6 12c-.4-1 .8-2 1.7-1.4L7 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Your hands stay on the rope</h3>
+        <p>Both hands are the lesson. Advance by pinch when a hand is free, or by voice with a short word like next, hint, or check. A phone would need a third hand and a dry screen.</p>
+      </article>
+    </div>
+    <div class="callout">
+      <h3>Design rules taken from Snap guidance</h3>
+      <ul>
+        <li>One instruction at a time. A queue, never a stack of cards.</li>
+        <li>Large targets only. The code checks targets against the 3.5 cm minimum at 110 cm and 2.5 cm at 60 cm.</li>
+        <li>Four colours, one meaning each. Lime for the active anchor, amber for a caution, coral for a miss, warm white for text.</li>
+        <li>Slow fades, one pulsing element. The anchor ring pulses, nothing else does.</li>
+        <li>A check you can see. Bowline tail inside the loop, figure eight lobes even, clove hitch X on the post.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lessons" class="section">
+    <div class="section-head">
+      <h2>Lessons and mastery</h2>
+      <p>Finish a knot and your mastery estimate updates. The recommendation always points at your weakest knot, so practice goes where it is needed. Mastery and missed moves save in this browser, and the drill queue is built from the exact moves you miss.</p>
+    </div>
+    <div id="masteryGrid" class="grid3"></div>
+    <p id="recommendLine" class="recommend" role="status"></p>
+    <div id="weakBox" class="callout" hidden>
+      <h3>Moves you keep missing</h3>
+      <ul id="weakList"></ul>
+    </div>
+    <div class="card-actions">
+      <button id="exportBtn" class="btn small ghost" type="button">Download my practice log</button>
+      <button id="resetBtn" class="btn small ghost" type="button">Reset saved progress</button>
+    </div>
+    <p class="lens-foot">Mastery, missed moves and finished runs save in this browser only, so practice survives a reload. Nothing leaves the page unless you download the log.</p>
+  </section>
+
+  <section id="build" class="section">
+    <div class="section-head">
+      <h2>How this becomes a real Lens</h2>
+      <p>The official route for Round 3 is specific, and this prototype does not pretend to have done it. Here is the honest path from this page to a submittable entry before January 25, 2027 at 5:00 pm Eastern.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Register and install the skill pack.</strong> Join on Devpost, install Lens Studio, Node.js and Git, then run the Devpost Learn skill pack command from the official page and say, run the plan-lens skill. The planning docs it writes go in the devpost folder of the repo.</li>
+      <li><strong>Port the engine, not the page.</strong> The lesson and quiz logic in core.js is pure and tested. It ports to Lens Studio TypeScript as the state machine. The web scene becomes spatial anchors, a ring mesh, and one instruction card at about 110 cm.</li>
+      <li><strong>Build through CLAD.</strong> The coding agent builds the Lens in Lens Studio through the CLAD plugin and the Lens Studio MCP, as the rules require. Inputs sit behind one interface: pinch, voice words, and a preview click fallback for the demo.</li>
+      <li><strong>Prove it in the preview.</strong> No SPECS hardware is required. The Lens must run consistently in the Lens Studio preview. Record that preview for the demo video, under two minutes, public on YouTube.</li>
+      <li><strong>Submit the repo and description.</strong> Lens Studio project files plus the devpost planning folder, on GitHub, GitLab or Bitbucket, with a short description of what it does, who it is for, and what was learned.</li>
+    </ol>
+    <div class="callout">
+      <h3>How this differs from a floating 3D knot model</h3>
+      <p>Phone knot apps and at least one earlier SPECS entry already show a beautiful 3D rope to copy. Watching is not the hard part. Knotwise coaches the rope in your own hands: one move at a time, a wrong move named at the crossing where it happened, quiz rounds from memory, a drill built only from moves you miss, and a final inspection of your finished knot before it counts. The model is a cue. Your knot is the product.</p>
+    </div>
+    <div class="planner" aria-label="SPECS target size planner">
+      <h3>Try the SPECS target rule yourself</h3>
+      <p>Snap guidance sets a minimum target of 3.5 cm at 110 cm and 2.5 cm at 60 cm. Move the sliders and the same tested check in the engine judges your target.</p>
+      <label>Distance <strong id="distVal">110 cm</strong><input id="distRange" type="range" min="40" max="160" value="110" step="5"></label>
+      <label>Target size <strong id="sizeVal">4 cm</strong><input id="sizeRange" type="range" min="1" max="8" value="4" step="0.5"></label>
+      <p id="targetNote" class="target-note" role="status"></p>
+    </div>
+  </section>
+
+  <section id="proof" class="section">
+    <div class="section-head">
+      <h2>Proof, sample, not yet</h2>
+      <p>What a judge can verify on this page today, what is only a drawing, and what still needs Lens Studio.</p>
+    </div>
+    <div class="grid3">
+      <article class="card"><h3>Implemented and testable here</h3><p>Three lessons with per move diagnosis, quiz recall with a seeded shuffle, hints with a real cost, mastery, weak step drills from your own misses, job based knot picking, final inspection checks, left hand mirror, read aloud, voice commands where the browser supports them, saved progress, a practice log download, and the SPECS target size check. The engine has automated tests.</p></article>
+      <article class="card"><h3>Sample or simulation</h3><p>The rope is a stylised drawing that changes per step. The anchor ring shows where guidance would sit on your rope. Scores and mastery are practice signals, not certification. The scene is a simulation of the Lens logic, labelled as one.</p></article>
+      <article class="card"><h3>Not yet, and not claimed</h3><p>No Lens Studio project, no CLAD build, no SPECS hardware, no rope or hand tracking, no registration or submission. Those steps are listed in the build plan above and remain the real work before January 25, 2027.</p></article>
+    </div>
+  </section>
+
+  <section id="depth" class="section">
+    <div class="section-head"><h2>Rope maths, load check, review plan</h2></div>
+    <p class="lede">The depth page behind the coach card. How much tail to leave, what a knot does to rope strength, when each knot should come back for review, and the anchor spec the Lens will be built from. Estimates are labelled as estimates. None of this replaces a human check.</p>
+    <div class="depth-grid">
+      <article class="depth-card">
+        <h3>Tail and load check</h3>
+        <div class="depth-controls">
+          <label>Knot <select id="depthKnot"></select></label>
+          <label>Rope diameter <span id="depthDiaVal">10 mm</span><input id="depthDia" type="range" min="4" max="24" step="1" value="10"></label>
+          <label>Rope rating, kg <input id="depthRating" type="number" value="800" min="0"></label>
+          <label>Load, kg <input id="depthLoad" type="number" value="120" min="0"></label>
+        </div>
+        <p id="depthRope" class="depth-verdict"></p>
+        <p id="depthLoadOut"></p>
+        <p class="depth-note">Efficiency figures are rounded down from commonly cited rope references. Planning estimates for teaching, never a life safety rating.</p>
+      </article>
+      <article class="depth-card">
+        <h3>Spaced review</h3>
+        <p>Mastery decides when a knot returns. Weak knots come back tomorrow, strong ones stretch to two weeks. This demo uses sample mastery until your own runs replace it.</p>
+        <div id="reviewRows"></div>
+        <h3 style="margin-top:18px">Anchor plan for the Lens</h3>
+        <div id="anchorRows"></div>
+      </article>
+    </div>
+  </section>
+  <section id="limits" class="section">
+    <div class="section-head">
+      <h2>Honest limits</h2>
+    </div>
+    <div class="callout warn">
+      <ul>
+        <li>This page is a concept prototype. It is not a Lens, it has not run in Lens Studio, and no SPECS hardware was used or claimed.</li>
+        <li>The rope diagram is a stylised drawing that changes per step. It does not track a real rope, real hands, or a real post. Rope tracking is the hard part of the Lens build and is not solved here.</li>
+        <li>Voice commands work on this page only where the browser offers speech recognition, and they are a rehearsal for the Lens voice words. In the Lens they must run through the SPECS speech module and be proven in the preview.</li>
+        <li>Knot safety matters. A bowline or hitch tied wrong can fail under load. Knotwise teaches sequence and checks, and it should never be the only check before trusting a knot with a person or a boat. Get a human check for life safety use.</li>
+        <li>Registration, the skill pack, CLAD build, preview recording and submission are all still to do. Nothing here has been registered, deployed as an entry, or submitted.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Knotwise concept prototype for Learn AR with SPECS Round 3. Built as a static page with a tested lesson engine. Research and sources are in RESEARCH.md.</p>
+</footer>
+<script type="module" src="app.js"></script>
+<script src="motion.js" defer></script>
+<script src="sleek-3d.js" defer></script><script src="nav-variety.js" data-mech="optimism" data-cta="Tie a knot" defer></script>
+</body>
+</html>
+
+<footer style="text-align:center;padding:24px"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>
