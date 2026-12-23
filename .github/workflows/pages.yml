@@ -25,7 +25,7 @@ jobs:
           rm -rf _site/__MACOSX
           if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
           test -f _site/index.html
-          if ! grep -q 'stillj046@gmail.com' _site/index.html; then perl -0777 -i -pe 's{</body>}{<footer style="padding:24px;text-align:center"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer></body>}' _site/index.html; fi
+          if ! grep -q 'stillj046@gmail.com' _site/index.html; then printf '<footer style="padding:24px;text-align:center"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>\n' >> _site/index.html; fi
           grep -q 'stillj046@gmail.com' _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
