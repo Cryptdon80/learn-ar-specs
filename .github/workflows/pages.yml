@@ -21,9 +21,9 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          if [ -f knotwise-specs.zip ]; then unzip -o knotwise-specs.zip -d _site; else unzip -o '*.zip' -d _site; fi
+          unzip -o knotwise-specs.zip -d _site
+          if [ -f knotwise-sleek3d.zip ]; then unzip -o knotwise-sleek3d.zip -d _site; fi
           rm -rf _site/__MACOSX
-          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then d=$(dirname "$inner"); cp -a "$d"/. _site/; fi; fi
           test -f _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
