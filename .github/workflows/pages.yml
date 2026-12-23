@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip Knotwise half menu white mode site only
+      - name: Unzip Knotwise square menu white site only
         run: |
           mkdir -p _site
-          unzip -o knotwise-menu-half-white.zip -d _site
+          unzip -o knotwise-menu-square-white.zip -d _site
           rm -rf _site/__MACOSX
           if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
           test -f _site/index.html
