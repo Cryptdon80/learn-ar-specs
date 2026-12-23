@@ -11,7 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p _site; rsync -a --exclude .git --exclude .github --exclude _site --exclude '*.zip' ./ _site/; touch _site/.nojekyll
+      - name: Extract exact Knot zip
+        run: |
+          rm -rf _site _extract
+          mkdir -p _site _extract
+          unzip -q knotwise-single-burger.zip -d _extract
+          root=_extract
+          while [ ! -f "$root/index.html" ]; do d=$(find "$root" -mindepth 1 -maxdepth 1 -type d); c=$(printf '%s\n' "$d" | grep -c . || true); f=$(find "$root" -mindepth 1 -maxdepth 1 -type f | wc -l); if [ "$c" -eq 1 ] && [ "$f" -eq 0 ]; then root="$d"; else break; fi; done
+          cp -a "$root"/. _site/
+          touch _site/.nojekyll
+          find _site -maxdepth 3 -type f | sort
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}
