@@ -14,6 +14,7 @@ const menu = $("menu");
 menuBtn.addEventListener("click", () => {
   const open = menu.classList.toggle("open");
   menuBtn.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
@@ -26,6 +27,7 @@ document.addEventListener("keydown", (e) => {
 function closeMenu() {
   menu.classList.remove("open");
   menuBtn.classList.remove("open");
+  document.body.classList.remove("menu-open");
   menuBtn.setAttribute("aria-expanded", "false");
   menuBtn.setAttribute("aria-label", "Open menu");
 }

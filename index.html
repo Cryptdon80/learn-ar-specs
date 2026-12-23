@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-sleek="knot">
+<html lang="en" data-theme="light" data-sleek="knot" data-mechanism="spectral">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,13 +9,20 @@
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="sleek-3d.css"><style>:root{--sleek-accent:#84cc16}</style><link rel="stylesheet" href="fintech.css">
 <link rel="stylesheet" href="nav-variety.css">
-</head>
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="menu-full.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="chainlink-nav.css"><style>:root{--cl-accent:#4d7c0f;--cl-brand:#3f6212}</style>
+<link rel="stylesheet" href="audit-fix.css"></head>
 <body>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="Knotwise home">
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 22c6-10 14-14 20-12-1 6-6 12-14 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6 22l-1 5M26 10l1-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
     <span>Knotwise</span>
   </a>
+  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode"></button>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
     <span class="bar"></span><span class="bar"></span><span class="bar"></span>
   </button>
@@ -302,6 +309,6 @@
 </footer>
 <script type="module" src="app.js"></script>
 <script src="motion.js" defer></script>
-<script src="sleek-3d.js" defer></script><script src="nav-variety.js" data-mech="wise" data-cta="Tie a knot" defer></script>
-</body>
+<script src="sleek-3d.js" defer></script><script src="nav-variety.js" data-mech="optimism" data-cta="Tie a knot" defer></script>
+<script src="chainlink-nav.js" defer></script><script src="audit-fix.js" defer></script></body>
 </html>

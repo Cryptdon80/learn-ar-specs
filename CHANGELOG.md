@@ -57,3 +57,6 @@ pack, Lens Studio, CLAD, rope or hand tracking, preview video, submission.
   against SPECS target minimums.
 - Depth page in the hamburger menu, words with arrows, lines closed and
   X open. Tests up to 23. Still a simulation, no Lens claimed.
+
+- Menu corrected to square half-screen panel top right (width equals height), white mode default kept.
+- 2026-12-23: Chainlink-style white panel navigation. Brand left, search and X right, accordion rows with hairline dividers and chevrons (one open at a time), plain last row, twin bottom CTAs pinned (solid plus outline), search filters menu links. Mechanism only, no copied branding. Knotwise panel is white, not green, and white mode stays default.
