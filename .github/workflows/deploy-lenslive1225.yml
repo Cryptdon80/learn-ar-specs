@@ -1,0 +1,22 @@
+name: Deploy lens live 1225
+on:
+  push:
+    paths: [knotwise-lens-live.zip]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Knotwise Lens proof
+        run: |
+          unzip -o knotwise-lens-live.zip -x '.github/*'
+          rm -f knotwise-lens-live.zip
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Deploy Knotwise Lens proof update' || echo 'No changes'
+          git push
