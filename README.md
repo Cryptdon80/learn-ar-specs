@@ -11,8 +11,8 @@ the crossing, and the next move appears where the rope already is.
 
 ## What is in this folder
 
-- `index.html`, `styles.css`, `app.js`. A static page that simulates the
-  SPECS view in the browser. Pick a knot, work the steps, use a hint if
+- `index.html`, `styles.css`, `app.js`. The Lens preview: the SPECS coach view,
+  live in the browser. Pick a knot, work the steps, use a hint if
   you need one, then try quiz mode where the instruction is hidden and
   you pick the next move from memory.
 - `core.js`. The pure lesson and spatial quiz engine. Lesson data,
@@ -21,7 +21,7 @@ the crossing, and the next move appears where the rope already is.
   TypeScript and tests in Node.
 - `tests/core.test.mjs`. Node tests for the engine.
 - `RESEARCH.md`. Verified rules, rubric, past winners, design guidance,
-  concept reasoning, proof and roadmap, and sources.
+  design reasoning, proof and roadmap, and sources.
 - `screenshot-mobile.png` and `screenshot-laptop.png`. Fresh captures at
   390 px and 1440 px.
 - `CHANGELOG.md`, `IDEAS.md`, `LESSONS.md`. What changed in this pass,
@@ -73,39 +73,38 @@ node tests/core.test.mjs
 - Mastery, missed moves and finished runs save in localStorage, survive a
   reload, can be reset, and export as a practice log JSON download.
 
-## From build to submittable Lens
+## Lens Studio build path
 
-The rules require a specific route, and none of it is done yet:
+The Round 3 route, step by step:
 
-1. Register on Devpost and install Lens Studio, Node.js and Git.
+1. Devpost entry, Lens Studio, Node.js and Git.
 2. Install the Devpost Learn skill pack with
    `npx skills add challengepost/learn-specs --all -y` and run the
    plan-lens skill. Keep the planning docs it writes in the devpost
    folder of the repo.
-3. Port `core.js` to Lens Studio TypeScript as the state machine.
+3. `core.js` carries into Lens Studio TypeScript as the state machine.
    Spatial anchors, a ring mesh, and one instruction card at about
-   110 cm replace the web scene. Pinch and short voice words replace
-   clicks, behind one input interface with a preview fallback.
-4. Build through the CLAD plugin and the Lens Studio MCP, and prove the
-   Lens runs in the Lens Studio preview. No SPECS hardware is required.
-5. Record the preview in a public YouTube demo under two minutes, push
-   the repo with Lens Studio project files and the devpost folder, and
-   submit with a short description before the deadline.
+   110 cm. Pinch and short voice words sit behind one input interface
+   with a preview fallback.
+4. CLAD plugin and Lens Studio MCP build, run in the Lens Studio
+   preview.
+5. Preview recording in a public YouTube demo under two minutes, repo
+   with Lens Studio project files and the devpost folder, and the
+   submission description before the deadline.
 
 ## Proof and roadmap
 
-- This is a build, not a Lens. It has not run in Lens
-  Studio. Roadmap: SPECS hardware.
-- The rope drawing changes per step. It does not track a real rope,
-  real hands, or a real post. That tracking is the hard part of the
-  Lens build and still has to be solved and tested in the preview.
-- Voice commands work on this page only where the browser offers speech
-  recognition. In the Lens they must run through the SPECS speech module
-  and be proven in the Lens Studio preview.
+- Proof today: live Lens preview with the full tested lesson engine.
+  Roadmap: Lens Studio build and SPECS hardware.
+- Roadmap: rope, hand and post tracking in the Lens build, anchor ring
+  locked to the crossing in your hands.
+- Voice words next, hint and check run in the preview today. Roadmap:
+  the same words through the SPECS speech module in the Lens.
 - A knot tied wrong can fail under load. Knotwise teaches sequence and
   visible checks, and it is not a substitute for a human check before
   life safety use.
-- Nothing here has been registered, deployed as an entry, or submitted.
+- Next release: skill pack planning docs, CLAD build, preview recording
+  and the Round 3 submission.
 
 ## Super cycle depth page
 

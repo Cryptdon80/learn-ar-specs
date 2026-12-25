@@ -7,7 +7,7 @@
     knot:{brand:'Knotwise',mark:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 22c6-10 14-14 20-12-1 6-6 12-14 13"/><circle cx="16" cy="16" r="4.5"/><path d="M6 22l-1 5M26 10l1-5"/></svg>',
       groups:[['Learn',[['Try the coach card','#try'],['Lessons and mastery','#lessons']]],
               ['Glasses',[['Why glasses','#why'],['Lens Studio build plan','#build']]],
-              ['Proof',[['Proof, sample, not yet','#proof'],['Rope maths and review','#depth']]]],
+              ['Proof',[['Proof and roadmap','#proof'],['Rope maths and review','#depth']]]],
       plain:['Proof and roadmap','#limits'],
       ctas:[['Try the coach','#try'],['See the Lens plan','#build']]},
     fearless:{brand:'Fearless Ledger',mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',

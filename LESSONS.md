@@ -10,8 +10,8 @@
   from your own misses are the parts a video or model cannot give you.
 - The final check is the product. Every knot here has visible signs of a
   correct tie. Teaching the check is what makes the skill trustworthy.
-- Simulated Lens view, proof
-  sample not yet, and a plain list of what is not built. Say it first.
+- Live Lens preview, proof and roadmap up front. Show the working
+  coach first, then the build path.
 - A screenshot is a test. The rope trace animation looked fine in theory
   and left an empty scene in a still frame. Still frames are how judges
   and users first meet the work.

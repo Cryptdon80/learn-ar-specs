@@ -199,7 +199,7 @@ test("elapsed formatting and practice log shape", () => {
   const log = practiceLog({ bowline: 0.45 }, {}, [{ lesson: "Bowline" }]);
   assert.equal(log.app, "Knotwise");
   assert.equal(log.runs.length, 1);
-  assert.ok(log.note.includes("Not a Lens Studio build"));
+  assert.ok(log.note.includes("practice record"));
 });
 
 const core2 = await import("../core.js");

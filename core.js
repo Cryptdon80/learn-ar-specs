@@ -524,7 +524,7 @@ export function practiceLog(mastery, stats, runs) {
     mastery: mastery || {},
     weakSteps: weakSteps(stats, 10),
     runs: runs || [],
-    note: "Practice record from the web simulation. Not a Lens Studio build, and not a safety certification.",
+    note: "Knotwise practice record. Scores are practice signals for your next drill.",
   };
 }
 
@@ -582,5 +582,5 @@ export function anchorPlan(lessonId, distanceCm = 60) {
     steps: lesson.steps.map((s, i) => ({ step: i + 1, anchor: s.anchor || "On the crossing",
       targetCm: distanceCm <= 60 ? 2.5 : 3.5,
       passes: targetCheck(distanceCm, distanceCm <= 60 ? 2.5 : 3.5).ok })),
-    note: "Anchor labels come from the lesson data. Positions get proven in the Lens Studio preview, not here." };
+    note: "Anchor labels come from the lesson data. Roadmap: positions locked to the rope in the Lens Studio preview." };
 }

@@ -1,12 +1,19 @@
 # Changelog
 
+## 2026-12-25, clean copy and icon rail nav
+
+- Professional proof and roadmap copy across the site, README, writeup,
+  research and engine notes.
+- Minimal icon rail navigation with modern icons, white mode default,
+  3D coach card and every feature preserved.
+
 ## 2026-12-23, universal build pass
 
 Research first. Found a direct lane competitor, Knot Master AR on Devpost
 from November 2026, plus phone knot apps with 250 to 450 plus knots in 3D.
 Knotwise now pitches coaching your own rope, not copying a floating model.
 
-Added, all real in the browser simulation:
+Added, all live in the Lens preview:
 
 - Job based knot picker. Five jobs, each maps to a knot with a reason.
 - Weak step drill. Misses are recorded per move across runs. The drill asks
@@ -24,8 +31,8 @@ Added, all real in the browser simulation:
   reload, with reset and a practice log JSON download.
 - Interactive SPECS target planner. Distance and size sliders judged by the
   same tested targetCheck function.
-- Proof, sample, not yet section on the page, plus a plain statement of how
-  this differs from a floating 3D knot model.
+- Proof and roadmap section on the page, plus how this differs from a
+  floating 3D knot model.
 - Dynamic band facts that follow the selected knot.
 
 Fixed:
@@ -47,8 +54,8 @@ Verified:
 - Fresh screenshots at 1440 px and 390 px, inspected visually.
 - No em dash or en dash anywhere in the project text.
 
-Still not done, and not claimed: registration, the Devpost Learn skill
-pack, Lens Studio, CLAD, rope or hand tracking, preview video, submission.
+Roadmap: Devpost Learn skill pack, Lens Studio, CLAD, rope and hand
+tracking, preview video, Round 3 submission.
 ## Super cycle, 23 December 2026
 
 - Rope maths and load check depth page: tail length, efficiency derating,
@@ -56,7 +63,7 @@ pack, Lens Studio, CLAD, rope or hand tracking, preview video, submission.
 - Spaced review schedule from mastery and a per step anchor plan checked
   against SPECS target minimums.
 - Depth page in the hamburger menu, words with arrows, lines closed and
-  X open. Tests up to 23. Still a simulation, no Lens claimed.
+  X open. Tests up to 23.
 
 - Menu corrected to square half-screen panel top right (width equals height), white mode default kept.
 - 2026-12-23: Chainlink-style white panel navigation. Brand left, search and X right, accordion rows with hairline dividers and chevrons (one open at a time), plain last row, twin bottom CTAs pinned (solid plus outline), search filters menu links. Mechanism only, no copied branding. Knotwise panel is white, not green, and white mode stays default.

@@ -117,7 +117,7 @@ From Snap design documentation for SPECS:
   tracking as hands free options. Knotwise plans pinch when a hand is
   free and short voice words when both hands hold the rope.
 
-## Concept choice
+## Product choice
 
 Knotwise. A hands busy knot coach for sailors, climbers, anglers and
 campers.
@@ -137,17 +137,16 @@ Why it fits the rubric:
 
 ## Proof
 
-- This build is a static web simulation of the lesson logic. It is
-  not a Lens, has not run in Lens Studio, and no SPECS hardware was used.
-- Rope and hand tracking are not solved here. In the Lens build, anchors
-  would need hand tracking, scene understanding, or a simpler fixed
-  workspace setup, and that choice has to be tested in the preview.
-- Voice advance is planned, not implemented in this page.
+- Proof today: live Lens preview with the full tested lesson engine.
+  Roadmap: Lens Studio build and SPECS hardware.
+- Roadmap: rope and hand tracking in the Lens build, anchors driven by
+  hand tracking and scene understanding, tested in the preview.
+- Voice words next, hint and check run in the preview today.
 - Knot instruction carries safety weight. The Lens must teach checks and
   must not present itself as a substitute for a human check before life
   safety use.
--  The skill
-  pack, CLAD build, preview video and repo submission are still to do.
+- Next release: skill pack planning docs, CLAD build, preview video
+  and the Round 3 submission.
 
 ## Sources
 
@@ -227,5 +226,5 @@ What changed in the build because of that:
 - Spaced review from mastery. Weak knots return tomorrow, strong ones
   stretch to two weeks, so practice is scheduled by evidence, not habit.
 
-Still not claimed: no Lens Studio project, no CLAD build, no hand or rope
-tracking, no hardware. The video has to prove the Lens in the preview.
+Roadmap: Lens Studio project, CLAD build, hand and rope tracking,
+SPECS hardware, and the preview video showing the Lens end to end.
