@@ -27,7 +27,7 @@ the instruction hidden.
 
 Proof today: published Knotwise Lens, ID
 4ce5e3ae-f273-4592-98f3-3fdb2d23a40a. Try the Lens:
-https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a
+https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=a53b5f1b65234a55b82c6e4b9de2c4d3&metadata=01
 The live coach preview carries the full tested lesson engine.
 Roadmap: SPECS hardware, rope and hand tracking.
 Knot efficiency figures are rounded down reference estimates for
