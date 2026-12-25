@@ -1,0 +1,35 @@
+name: Deploy navrestore
+on:
+  push:
+    paths:
+      - knotwise-nav-restore.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract navrestore zip to repo root
+        run: |
+          set -e
+          test -f knotwise-nav-restore.zip
+          rm -rf /tmp/navrestore && mkdir -p /tmp/navrestore
+          unzip -o knotwise-nav-restore.zip -d /tmp/navrestore
+          SRC=/tmp/navrestore
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/navrestore -maxdepth 2 -name index.html | head -n 1)
+            SRC=$(dirname "$INNER")
+          fi
+          echo "Source: $SRC"
+          ls -la "$SRC"
+          rsync -a --exclude .git --exclude .github "$SRC"/ ./
+          grep -q "Check my knot" index.html
+      - name: Commit extracted site
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy Knotwise nav restore live"
+          git push
