@@ -5,8 +5,10 @@ Learn AR with SPECS Round 3. Deadline 25 January 2027, 5:00 pm Eastern.
 ## Story in one line
 
 Both hands hold the rope, so the instruction lives on the rope. Knotwise
-coaches three knots one anchored move at a time, then checks recall with
-the instruction hidden.
+coaches three knots one anchored move at a time inside a listed 12 knot
+curriculum, then checks recall with the instruction hidden. Safety
+guidance and a check my knot failure demo show the common failure and
+the fix before any load.
 
 ## Demo path, under 2 minutes
 
@@ -15,6 +17,8 @@ the instruction hidden.
 3. Miss once on purpose. The correction lands on the exact move.
 4. Quiz mode from memory, then the final inspection checks.
 5. Rope maths card: tail length and load margin, estimates labelled.
+6. Curriculum section: 12 knots in order, safety guidance, then Show a
+   common failure in the check my knot panel and read the fix.
 
 ## Rubric map
 
@@ -27,7 +31,7 @@ the instruction hidden.
 
 Proof today: published Knotwise Lens, ID
 4ce5e3ae-f273-4592-98f3-3fdb2d23a40a. Try the Lens:
-https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=a53b5f1b65234a55b82c6e4b9de2c4d3&metadata=01
+https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a
 The live coach preview carries the full tested lesson engine.
 Roadmap: SPECS hardware, rope and hand tracking.
 Knot efficiency figures are rounded down reference estimates for

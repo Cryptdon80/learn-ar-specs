@@ -6,6 +6,11 @@ Knotwise is a build for Learn AR with SPECS Round 3, the Snap
 and Devpost hackathon that closes January 25, 2027 at 5:00 pm Eastern.
 It coaches three knots, bowline, figure eight and clove hitch, one
 instruction at a time, with the instruction anchored on the rope itself.
+Those three sit inside a 12 knot curriculum listed in learning order
+on the page, foundation to field, each with its job, visible check
+and caution. Safety guidance and an interactive check my knot failure
+demo sit with the curriculum: tick what you see on your rope and the
+check names the common failure, why it matters, and the exact fix.
 The idea is built for glasses: both hands hold the rope, eyes stay on
 the crossing, and the next move appears where the rope already is.
 
@@ -15,7 +20,7 @@ The Knotwise Lens is published. Lens ID
 4ce5e3ae-f273-4592-98f3-3fdb2d23a40a.
 
 Try the Lens:
-https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=a53b5f1b65234a55b82c6e4b9de2c4d3&metadata=01
+https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a
 
 ## What is in this folder
 
@@ -49,6 +54,8 @@ Then visit http://localhost:8000
 
 ```sh
 node tests/core.test.mjs
+node tests/theme-dark.test.mjs
+node tests/reviewfix.test.mjs
 ```
 
 ## How the engine works
@@ -104,7 +111,7 @@ The Round 3 route, step by step:
 
 - Proof today: published Knotwise Lens, ID
   4ce5e3ae-f273-4592-98f3-3fdb2d23a40a, Try the Lens at
-  https://www.snapchat.com/unlock/?type=SNAPCODE&uuid=a53b5f1b65234a55b82c6e4b9de2c4d3&metadata=01,
+  https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a,
   plus the live coach preview with the full tested lesson engine.
   Roadmap: SPECS hardware.
 - Roadmap: rope, hand and post tracking in the Lens build, anchor ring

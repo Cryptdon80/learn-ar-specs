@@ -584,3 +584,88 @@ export function anchorPlan(lessonId, distanceCm = 60) {
       passes: targetCheck(distanceCm, distanceCm <= 60 ? 2.5 : 3.5).ok })),
     note: "Anchor labels come from the lesson data. Roadmap: positions locked to the rope in the Lens Studio preview." };
 }
+
+// --- Review fix: 12 knot curriculum, safety guidance, failure check ---
+// The three coach lessons above run in the coach card today. The full
+// curriculum lists all 12 knots in learning order, each with the job it
+// does, the visible check that proves it, and the caution that matters.
+// Status is stated per knot so the list never claims a lesson that is
+// still in the curriculum sequence.
+export const CURRICULUM = [
+  { order: 1, id: "overhand", name: "Overhand knot", stage: "Foundation", status: "Curriculum", use: "First stopper and the start of several other knots.", check: "One neat crossing, tail clear of the knot.", caution: "Hard to untie after load. Use figure eight when untying matters." },
+  { order: 2, id: "figure-eight", name: "Figure eight", stage: "Foundation", status: "Coach lesson", use: "Stopper knot that stops rope running through a hole or a hand.", check: "Clear 8 shape, both lobes even, snug with a usable tail.", caution: "A loose stopper can roll. Dress both lobes before load." },
+  { order: 3, id: "clove-hitch", name: "Clove hitch", stage: "Foundation", status: "Coach lesson", use: "Fast hitch to a post or rail for fenders, tarps and lashings.", check: "An X shows on the post and the tail is trapped under the second wrap.", caution: "Can roll or slip when load direction changes. Add a backup half hitch." },
+  { order: 4, id: "bowline", name: "Bowline", stage: "Core", status: "Coach lesson", use: "Fixed loop that still unties after load, for boats and rescue lines.", check: "Tail ends inside the big loop and the loop kept its size.", caution: "A short tail can work loose under repeated slack and load cycles." },
+  { order: 5, id: "sheet-bend", name: "Sheet bend", stage: "Core", status: "Curriculum", use: "Joins two ropes, including ropes of different thickness.", check: "Both tails end on the same side of the finished bend.", caution: "Tails on opposite sides make a weaker finish. Retie and check sides." },
+  { order: 6, id: "reef-knot", name: "Reef knot", stage: "Core", status: "Curriculum", use: "Ties two ends of the same rope around an object, such as a bundle or sail tie.", check: "Flat knot, each tail sits beside its own standing part.", caution: "Not a bend for joining two loaded ropes. Pick sheet bend or double fisherman for that job." },
+  { order: 7, id: "double-fishermans", name: "Double fisherman", stage: "Core", status: "Curriculum", use: "Joins two rope ends into a loop or a longer line.", check: "Two barrels sit snug against each other with tails showing.", caution: "Dress both barrels evenly. A loose barrel can creep under load." },
+  { order: 8, id: "alpine-butterfly", name: "Alpine butterfly", stage: "Field", status: "Curriculum", use: "Fixed loop in the middle of a rope that can take load from either side.", check: "Loop stands clear and the knot body shows two neat wraps.", caution: "Check the loop size before dressing. It is hard to resize after load." },
+  { order: 9, id: "truckers-hitch", name: "Trucker hitch", stage: "Field", status: "Curriculum", use: "Tensioning line for loads, tarps and tie downs.", check: "Loop holds, tension stays after the finishing half hitches.", caution: "Extra tension can damage light rope or the load. Tension by hand and watch both." },
+  { order: 10, id: "anchor-hitch", name: "Anchor hitch", stage: "Field", status: "Curriculum", use: "Attaches rope to a ring, post or anchor point.", check: "Two turns around the point, then half hitches trapped on the standing part.", caution: "Leave a clear tail after the last half hitch and dress each turn." },
+  { order: 11, id: "prusik", name: "Prusik hitch", stage: "Field", status: "Curriculum", use: "Friction hitch that grips a rope and slides when unloaded.", check: "Wraps sit parallel, grip under a test pull, slide when pushed unloaded.", caution: "Cord size and condition change grip. Test grip low and close to the ground first." },
+  { order: 12, id: "figure-eight-follow-through", name: "Figure eight follow through", stage: "Field", status: "Curriculum", use: "Ties a rope into a harness or around a closed point.", check: "Parallel strands trace a clear 8 with a hand width of tail.", caution: "Life safety use needs a qualified human check every time, before load." },
+];
+
+export function curriculumSummary() {
+  return {
+    total: CURRICULUM.length,
+    coachLessons: CURRICULUM.filter((k) => k.status === "Coach lesson").length,
+    stages: [...new Set(CURRICULUM.map((k) => k.stage))],
+  };
+}
+
+export const SAFETY_GUIDANCE = [
+  { id: "dress-set", title: "Dress it, then set it", body: "Neaten every crossing, work slack out strand by strand, then pull the knot snug. An undressed knot can change shape under its first load." },
+  { id: "tail", title: "Leave a real tail", body: "Leave about a hand width of tail, more on slippery rope. A tail you can barely see is a tail that can pull through." },
+  { id: "inspect", title: "Inspect before load", body: "Run the visible check for the knot, touch each crossing, then load slowly and watch the tail. If a check fails, retie. Do not patch a wrong knot." },
+  { id: "human-check", title: "Human check for life safety", body: "Any knot holding a person, a boat or a heavy load gets a check from a qualified human as well. Knotwise teaches sequence and checks. It never replaces that person." },
+  { id: "rope-condition", title: "Check the rope, not only the knot", body: "Look for cuts, glazing, flat spots and stiff sections before you tie. A perfect knot in damaged rope is still a weak system." },
+  { id: "right-knot", title: "Match knot to job and load", body: "Hitches can roll when load direction changes and some bends slip in slick rope. Pick the knot for the job, the rope and the direction of pull, then back it up where the guidance says to." },
+];
+
+// Common failure signs for the three coach knots. The learner ticks what
+// they can actually see on their own rope. The check names the failure,
+// why it matters, and the exact fix, in that order.
+export const FAILURE_CASES = {
+  "bowline": [
+    { id: "tail-outside", sign: "Tail ends outside the big loop", severity: "retie", failure: "Wrong finish for this bowline", why: "Tail outside the loop can mean a slipped or capsized bowline under load.", fix: "Undo the last pass. Send the tail back down the small loop so it ends inside the big loop, then dress holding the big loop." },
+    { id: "loop-shrank", sign: "Big loop is smaller than the size I set", severity: "redress", failure: "Loop pulled down while dressing", why: "The loop you sized is the loop you need. A shrunken loop may not fit the post, ring or hand it was made for.", fix: "Loosen the knot body, reset the loop size, hold the loop and pull only the standing line to dress it." },
+    { id: "tail-short", sign: "Tail is shorter than a hand width", severity: "retie", failure: "Tail too short to trust", why: "A very short tail can work loose as the knot cycles between slack and load.", fix: "Retie with more working end in hand. Finish with a tail about as long as your hand is wide." },
+  ],
+  "figure-eight": [
+    { id: "no-eight", sign: "Knot does not read as a clear 8", severity: "retie", failure: "Overhand shape, not a figure eight", why: "Without the pass behind the standing line there is no second lobe, and the stopper behaves like a different knot.", fix: "Undo it. Make the loop, pass the working end behind the standing line, then down through the first loop." },
+    { id: "lobes-twisted", sign: "Lobes are twisted over the top", severity: "redress", failure: "Twisted lobes", why: "Twisted lobes dress badly, jam harder and hide the shape you need to check at a glance.", fix: "Work slack out from both ends until both lobes sit even and side by side." },
+    { id: "loose-stopper", sign: "Knot is loose or the tail is very short", severity: "retie", failure: "Loose stopper", why: "A loose stopper can roll, spill or pull through the hole it was meant to block.", fix: "Retie with a usable tail, then pull both ends to dress it snug." },
+  ],
+  "clove-hitch": [
+    { id: "no-x", sign: "No X shows on the post", severity: "retie", failure: "No cross, no clove hitch", why: "Without the cross over the standing line the wraps have little grip and can slide or roll off.", fix: "Undo it. Wrap once, cross over the standing line, wrap again, then tuck under the second wrap." },
+    { id: "tail-over", sign: "Tail sits over the top wrap", severity: "retie", failure: "Tail not trapped", why: "A tail over the top is not locked by the wrap and can fall free when tension changes.", fix: "Tuck the working end under the second wrap so the tail points back along the post." },
+    { id: "hitch-rolls", sign: "Hitch rolls when pulled from one side", severity: "redress", failure: "Rolling hitch under side load", why: "A clove hitch can roll when load direction changes, working itself loose over time.", fix: "Add a backup half hitch around the standing line, or switch to anchor hitch for a fixed point." },
+  ],
+};
+
+export function diagnoseKnotCheck(knotId, observedIds) {
+  const cases = FAILURE_CASES[knotId];
+  const lesson = getLesson(knotId);
+  if (!cases || !lesson) return null;
+  const seen = new Set(observedIds || []);
+  const failures = cases.filter((c) => seen.has(c.id));
+  const allGood = seen.has("all-good");
+  if (failures.length === 0 && allGood) {
+    return { knotId, name: lesson.name, status: "ready", verdict: "Checks pass. Ready for a human check before load.", failures: [], nextStep: "Load slowly, watch the tail, and get a qualified human check for any life safety use." };
+  }
+  if (failures.length === 0) {
+    return { knotId, name: lesson.name, status: "inspect", verdict: "Tick what you can see on your rope.", failures: [], nextStep: "Look at the finished knot, not the diagram. Tick a failure sign, or tick that all three good checks pass." };
+  }
+  const mustRetie = failures.some((f) => f.severity === "retie");
+  return {
+    knotId,
+    name: lesson.name,
+    status: mustRetie ? "retie" : "redress",
+    verdict: mustRetie ? "Do not load this knot. Retie it." : "Do not load it yet. Dress it and check again.",
+    failures,
+    nextStep: mustRetie
+      ? "Undo the knot fully and retie from step one. Patching a wrong finish hides the mistake."
+      : "Dress the knot as the fix describes, then run this check again before any load.",
+  };
+}

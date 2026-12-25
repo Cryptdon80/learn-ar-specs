@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-25, review fixes
+
+- 12 knot curriculum listed in learning order, foundation to field,
+  each with job, visible check and caution. Status per knot: three
+  coach lessons in the card today, nine in the curriculum sequence.
+- Safety guidance section: dress and set, tail length, inspect
+  before load, human check for life safety, rope condition, and
+  matching knot to job and load.
+- Check my knot failure demo: pick bowline, figure eight or clove
+  hitch, tick what you see, get the failure, why it matters and the
+  exact fix, with retie, redress, inspect and ready verdicts. Show a
+  common failure fills a failing case in one tap.
+- Engine data and diagnosis live in core.js with new tests in
+  tests/reviewfix.test.mjs. White default, icon rail, dark readable
+  styling, 3D cards and the Published Lens proof kept.
+
 ## 2026-12-25, dark final
 
 - Theme stylesheet loads last with a fresh cache version and critical dark
