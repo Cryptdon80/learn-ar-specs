@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25, dark mode contrast fix
+
+- Dark mode now restyles the hero headline, lede, eyebrow, facts row, coach
+  card interior, trust row, planner, depth tools and footer, so no word sits
+  dim on the dark background. Lime band heading stays dark on lime.
+- Theme switch gets a visible backing circle in both modes.
+
 ## 2026-12-25, clean copy and icon rail nav
 
 - Professional proof and roadmap copy across the site, README, writeup,
