@@ -11,14 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract exact Knot zip
+      - name: Extract nav restore site files
         run: |
           rm -rf _site _extract
           mkdir -p _site _extract
-          unzip -q knotwise-single-burger.zip -d _extract
-          root=_extract
-          while [ ! -f "$root/index.html" ]; do d=$(find "$root" -mindepth 1 -maxdepth 1 -type d); c=$(printf '%s\n' "$d" | grep -c . || true); f=$(find "$root" -mindepth 1 -maxdepth 1 -type f | wc -l); if [ "$c" -eq 1 ] && [ "$f" -eq 0 ]; then root="$d"; else break; fi; done
-          cp -a "$root"/. _site/
+          if [ -f knotwise-nav-restore.zip ]; then
+            unzip -q knotwise-nav-restore.zip -d _extract
+            root=_extract
+            while [ ! -f "$root/index.html" ]; do d=$(find "$root" -mindepth 1 -maxdepth 1 -type d); c=$(printf '%s\n' "$d" | grep -c . || true); [ "$c" = 1 ] || break; root=$d; done
+            cp -a "$root"/. _site/
+          else
+            rsync -a --exclude .git --exclude .github --exclude _site --exclude _extract --exclude '*.zip' ./ _site/
+          fi
           touch _site/.nojekyll
           find _site -maxdepth 3 -type f | sort
       - uses: actions/configure-pages@v5
