@@ -1,0 +1,30 @@
+name: Deploy lens fix 1225
+on:
+  push:
+    paths: ['.github/workflows/deploy-lensfix1225.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use exact Snapchat Lens link and repackage Pages zip
+        run: |
+          sed -i 's|https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a|https://www.snapchat.com/unlock/?type=SNAPCODE\&uuid=a53b5f1b65234a55b82c6e4b9de2c4d3\&metadata=01|g' index.html README.md WRITEUP.md
+          mkdir -p /tmp/site
+          unzip -o knotwise-single-burger.zip -d /tmp/site
+          cp index.html README.md WRITEUP.md /tmp/site/
+          rm -f knotwise-single-burger.zip
+          (cd /tmp/site && zip -r "$GITHUB_WORKSPACE/knotwise-single-burger.zip" . -x '*.zip')
+      - name: Commit and dispatch Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Use exact Snapchat Lens link and update Pages zip' || echo 'No changes'
+          git push
+          gh workflow run pages.yml --ref main
