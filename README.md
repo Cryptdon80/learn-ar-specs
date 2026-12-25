@@ -9,6 +9,14 @@ instruction at a time, with the instruction anchored on the rope itself.
 The idea is built for glasses: both hands hold the rope, eyes stay on
 the crossing, and the next move appears where the rope already is.
 
+## Try the Lens
+
+The Knotwise Lens is published. Lens ID
+4ce5e3ae-f273-4592-98f3-3fdb2d23a40a.
+
+Try the Lens:
+https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a
+
 ## What is in this folder
 
 - `index.html`, `styles.css`, `app.js`. The Lens preview: the SPECS coach view,
@@ -94,8 +102,11 @@ The Round 3 route, step by step:
 
 ## Proof and roadmap
 
-- Proof today: live Lens preview with the full tested lesson engine.
-  Roadmap: Lens Studio build and SPECS hardware.
+- Proof today: published Knotwise Lens, ID
+  4ce5e3ae-f273-4592-98f3-3fdb2d23a40a, Try the Lens at
+  https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a,
+  plus the live coach preview with the full tested lesson engine.
+  Roadmap: SPECS hardware.
 - Roadmap: rope, hand and post tracking in the Lens build, anchor ring
   locked to the crossing in your hands.
 - Voice words next, hint and check run in the preview today. Roadmap:

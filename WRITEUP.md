@@ -25,7 +25,10 @@ the instruction hidden.
 
 ## Proof and roadmap for the description
 
-Proof today: live Lens preview with the full tested lesson engine.
-Roadmap: Lens Studio build, SPECS hardware, rope and hand tracking.
+Proof today: published Knotwise Lens, ID
+4ce5e3ae-f273-4592-98f3-3fdb2d23a40a. Try the Lens:
+https://lens.snap.com/experience/4ce5e3ae-f273-4592-98f3-3fdb2d23a40a
+The live coach preview carries the full tested lesson engine.
+Roadmap: SPECS hardware, rope and hand tracking.
 Knot efficiency figures are rounded down reference estimates for
 teaching, never a life safety rating.
