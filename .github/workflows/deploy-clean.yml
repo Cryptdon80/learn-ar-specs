@@ -1,0 +1,20 @@
+name: Deploy clean zip
+on:
+  push:
+    paths: ["knotwise-clean-nav15.zip"]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract clean zip over site files
+        run: |
+          unzip -o knotwise-clean-nav15.zip
+          rm knotwise-clean-nav15.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy clean nav15" || echo "No changes"
+          git push
