@@ -48,16 +48,16 @@ Stage one is pass or fail on required tools and submission requirements.
 Stage two uses three equally weighted criteria:
 
 1. Design. Does the project deliver a complete, coherent product
-   experience, not just a technical proof of concept?
-2. Innovation or Idea. How creative and novel is the concept, and does
-   it differ from existing concepts?
+   experience, not just a technical working build?
+2. Innovation or Idea. how creative and novel is the build, and does
+   it differ from existing builds?
 3. Presentation. Does the video clearly demonstrate the project working
    end to end, and does the pitch communicate the problem, the audience,
    and why it matters?
 
 Note the change: Round 1 judging listed four criteria including technical
 implementation. Round 3 rules list three. Design coherence and a clear
-two minute video carry as much weight as novelty, so the concept needs a
+two minute video carry as much weight as novelty, so the build needs a
 complete loop a judge can follow in one viewing.
 
 ## What good AR means in this brief

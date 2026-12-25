@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25, dark final
+
+- Theme stylesheet loads last with a fresh cache version and critical dark
+  hero colours inline, so the headline, lede, eyebrow and facts stay bright
+  in dark mode on every phone. Professional proof and roadmap copy kept.
+
 ## 2026-12-25, dark mode contrast fix
 
 - Dark mode now restyles the hero headline, lede, eyebrow, facts row, coach
