@@ -8,7 +8,7 @@
       groups:[['Learn',[['Try the coach card','#try'],['Lessons and mastery','#lessons']]],
               ['Glasses',[['Why glasses','#why'],['Lens Studio build plan','#build']]],
               ['Proof',[['Proof, sample, not yet','#proof'],['Rope maths and review','#depth']]]],
-      plain:['Honest limits','#limits'],
+      plain:['Proof and roadmap','#limits'],
       ctas:[['Try the coach','#try'],['See the Lens plan','#build']]},
     fearless:{brand:'Fearless Ledger',mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
       groups:[['Scoring',[['Scoring weights','#weights'],['Ban targets and risk','#depth']]],
@@ -18,6 +18,8 @@
       plain:['Method and limits','#method'],
       ctas:[['Start planning','#weights'],['Read the method','#method']]}
   };
+  document.querySelectorAll('.nav-burger-varied,[data-burger],.burger-standard-btn').forEach(function(e){if(e!==burger)e.remove();});
+  document.querySelectorAll('#menuBtn').forEach(function(e){if(e!==burger)e.remove();});
   var key=document.title.toLowerCase().indexOf('knotwise')>-1?'knot':'fearless';
   var c=cfg[key];
   document.body.classList.remove('navstyle-bold','navstyle-brex');
@@ -85,7 +87,14 @@
   }
   input.addEventListener('input',function(){filter(input.value);});
   new MutationObserver(function(){
-    document.body.classList.toggle('cl-open',panel.classList.contains('open'));
+    var open=panel.classList.contains('open');
+    document.body.classList.toggle('cl-open',open);
+    if(!open){
+      panel.querySelectorAll('.cl-group.open').forEach(function(g){g.classList.remove('open');g.querySelector('.cl-row').setAttribute('aria-expanded','false');});
+      searchBox.classList.remove('open');searchBtn.setAttribute('aria-expanded','false');
+      if(input.value){input.value='';filter('');}
+      var rows=panel.querySelector('.cl-rows'); if(rows)rows.scrollTop=0;
+    }
   }).observe(panel,{attributes:true,attributeFilter:['class']});
   if(/[?&#]cl=open/.test(location.href)&&!panel.classList.contains('open'))burger.click();
   if(/[?&#]cl=search/.test(location.href)){if(!panel.classList.contains('open'))burger.click();searchBtn.click();}

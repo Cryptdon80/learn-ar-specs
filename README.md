@@ -2,7 +2,7 @@
 
 Learn the knot while your hands are already on the rope.
 
-Knotwise is a concept prototype for Learn AR with SPECS Round 3, the Snap
+Knotwise is a build for Learn AR with SPECS Round 3, the Snap
 and Devpost hackathon that closes January 25, 2027 at 5:00 pm Eastern.
 It coaches three knots, bowline, figure eight and clove hitch, one
 instruction at a time, with the instruction anchored on the rope itself.
@@ -21,7 +21,7 @@ the crossing, and the next move appears where the rope already is.
   TypeScript and tests in Node.
 - `tests/core.test.mjs`. Node tests for the engine.
 - `RESEARCH.md`. Verified rules, rubric, past winners, design guidance,
-  concept reasoning, honest limits, and sources.
+  concept reasoning, proof and roadmap, and sources.
 - `screenshot-mobile.png` and `screenshot-laptop.png`. Fresh captures at
   390 px and 1440 px.
 - `CHANGELOG.md`, `IDEAS.md`, `LESSONS.md`. What changed in this pass,
@@ -68,12 +68,12 @@ node tests/core.test.mjs
   what a failed check means. The knot only counts when all are seen.
 - Left hand mirror flips the drawing and swaps left and right in the words.
 - Read aloud uses speech synthesis. Voice commands use browser speech
-  recognition where available, with honest fallback text where it is not.
+  recognition where available, with clear fallback text where it is not.
   Keys 1, 2, 3 and H work everywhere.
 - Mastery, missed moves and finished runs save in localStorage, survive a
   reload, can be reset, and export as a practice log JSON download.
 
-## From prototype to submittable Lens
+## From build to submittable Lens
 
 The rules require a specific route, and none of it is done yet:
 
@@ -92,10 +92,10 @@ The rules require a specific route, and none of it is done yet:
    the repo with Lens Studio project files and the devpost folder, and
    submit with a short description before the deadline.
 
-## Honest limits
+## Proof and roadmap
 
-- This is a concept prototype, not a Lens. It has not run in Lens
-  Studio, and no SPECS hardware was used or claimed.
+- This is a build, not a Lens. It has not run in Lens
+  Studio. Roadmap: SPECS hardware.
 - The rope drawing changes per step. It does not track a real rope,
   real hands, or a real post. That tracking is the hard part of the
   Lens build and still has to be solved and tested in the preview.

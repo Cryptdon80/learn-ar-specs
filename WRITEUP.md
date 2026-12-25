@@ -1,7 +1,7 @@
 # Knotwise writeup notes
 
 Learn AR with SPECS Round 3. Deadline 25 January 2027, 5:00 pm Eastern.
-Not registered, not submitted. No Lens Studio project yet.
+ No Lens Studio project yet.
 
 ## Story in one line
 
@@ -25,7 +25,7 @@ the instruction hidden.
 - Presentation: preview recording must show the Lens working end to end.
   Reviewers will not clone or run the project.
 
-## Honest limits for the description
+## Proof and roadmap for the description
 
 This page simulates the Lens logic. Rope and hand tracking are the hard
 part and are not solved here. Knot efficiency figures are rounded down

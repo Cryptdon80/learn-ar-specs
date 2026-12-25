@@ -3,9 +3,9 @@
 1. Anchor on the learner rope, not a model rope. Start with a fixed
    workspace at about 60 cm and hand tracking for the anchor ring. If rope
    tracking is unreliable in preview, say so in the video and keep the
-   fixed workspace. Honesty beats a fake tracking claim.
+   fixed workspace. Clarity beats a fake tracking claim.
 2. Voice first advance. Next, hint, check, restart through the SPECS speech
-   module, with pinch as backup. The web prototype already rehearses the
+   module, with pinch as backup. The web build already rehearses the
    exact vocabulary.
 3. The inspection moment as the demo climax. Tail inside the loop, lobes
    even, X on the post. Three checks, one glance each, then the grade.

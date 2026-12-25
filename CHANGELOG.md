@@ -16,7 +16,7 @@ Added, all real in the browser simulation:
 - Left hand mirror that flips the drawing and swaps left and right in the
   instruction words.
 - Read aloud through speech synthesis. Voice commands through browser
-  speech recognition where available, honest fallback where not. Voice
+  speech recognition where available, clear fallback where not. Voice
   words: one, two, three, hint, read, mirror, restart.
 - Keyboard control. 1, 2, 3 pick a move, H for hint, R to restart.
 - Session timer shown in the coach card and in the finish summary.

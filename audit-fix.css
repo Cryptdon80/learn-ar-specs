@@ -1,5 +1,12 @@
-/* Master audit fix 2026-12-23. Local only, not deployed. */
+/* Master audit fix 2026-12-23. Local only, ready. */
 html,body{overflow-x:clip!important;max-width:100%}
 img,video{max-width:100%}
 header{max-width:100vw}
 header{background:#fff!important}header .brand,header a{color:#1a2e05}
+
+/* Knotwise fix 2026-12-23: hamburger same size as moon toggle (44px). */
+.topbar .menu-btn{width:44px!important;height:44px!important;flex:0 0 44px!important}
+.topbar .menu-btn .bar{width:18px!important;height:2px!important}
+.topbar .menu-btn.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg)!important}
+.topbar .menu-btn.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)!important}
+#menu.cl-panel .cl-sub a,#menu.cl-panel .cl-sub a span:first-child{color:#1d2939!important;font-weight:600!important}

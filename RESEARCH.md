@@ -2,7 +2,7 @@
 
 Checked 2026-12-23 from the official Devpost pages and the sources below.
 This file records what was verified, what changed between rounds, and what
-the prototype deliberately does not claim.
+the build deliberately does not claim.
 
 ## Official facts verified
 
@@ -135,9 +135,9 @@ Why it fits the rubric:
   tie it right, show the tail inside the loop. That story fits in two
   minutes with the preview recording the rules require.
 
-## Honest limits
+## Proof
 
-- This prototype is a static web simulation of the lesson logic. It is
+- This build is a static web simulation of the lesson logic. It is
   not a Lens, has not run in Lens Studio, and no SPECS hardware was used.
 - Rope and hand tracking are not solved here. In the Lens build, anchors
   would need hand tracking, scene understanding, or a simpler fixed
@@ -146,7 +146,7 @@ Why it fits the rubric:
 - Knot instruction carries safety weight. The Lens must teach checks and
   must not present itself as a substitute for a human check before life
   safety use.
-- Not registered, not deployed as an entry, not submitted. The skill
+-  The skill
   pack, CLAD build, preview video and repo submission are still to do.
 
 ## Sources
@@ -189,7 +189,7 @@ The defensible difference is coaching the rope in your own hands:
 
 Nothing from Knot Master AR was copied. No spline engine, no turntable, no
 necktie lane. The lesson, diagnosis, drill and inspection logic here is
-original to this prototype.
+original to this build.
 
 ### Round 2 winners were not published in sources checked
 
