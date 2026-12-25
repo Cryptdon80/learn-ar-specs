@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract
         run: |
+          cp knotwise-darkfinal.zip knotwise-single-burger.zip
           unzip -o knotwise-darkfinal.zip
           rm knotwise-darkfinal.zip
       - name: Commit
