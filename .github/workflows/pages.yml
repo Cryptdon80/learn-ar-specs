@@ -11,17 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract nav restore site files
+      - name: Extract own nav site files
         run: |
           rm -rf _site _extract
           mkdir -p _site _extract
-          if [ -f knotwise-nav-restore.zip ]; then
-            unzip -q knotwise-nav-restore.zip -d _extract
+          if [ -f knotwise-restore-own-nav-20261226.zip ]; then
+            unzip -q knotwise-restore-own-nav-20261226.zip -d _extract
             root=_extract
             while [ ! -f "$root/index.html" ]; do d=$(find "$root" -mindepth 1 -maxdepth 1 -type d); c=$(printf '%s\n' "$d" | grep -c . || true); [ "$c" = 1 ] || break; root=$d; done
             cp -a "$root"/. _site/
+            rm -f _site/menu-full.css
           else
             rsync -a --exclude .git --exclude .github --exclude _site --exclude _extract --exclude '*.zip' ./ _site/
+            rm -f _site/menu-full.css
           fi
           touch _site/.nojekyll
           find _site -maxdepth 3 -type f | sort
