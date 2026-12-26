@@ -1,0 +1,24 @@
+name: Deploy ownnav1226
+on:
+  push:
+    paths: [knotwise-restore-own-nav-20261226.zip]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -rf _extract && mkdir _extract
+          unzip -q knotwise-restore-own-nav-20261226.zip -d _extract
+          root=_extract
+          while [ ! -f "$root/index.html" ]; do d=$(find "$root" -mindepth 1 -maxdepth 1 -type d); c=$(printf '%s\n' "$d" | grep -c . || true); [ "$c" = 1 ] || break; root=$d; done
+          cp -a "$root"/. .
+          rm -rf _extract menu-full.css
+          grep -qi knotwise index.html
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Deploy Knotwise own nav 26 Dec" || echo nochange
+          git push
