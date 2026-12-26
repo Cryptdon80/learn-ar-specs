@@ -1,0 +1,4 @@
+/* Contrast fix 2026-12-26: light theme only; dark was clean. */
+html[data-theme="light"] .target-note.good{color:#3f6212!important}
+html[data-theme="light"] #failDemoBtn,html[data-theme="light"] #failClearBtn{
+  background:#ffffff!important;color:#163300!important;border-color:#9fe870!important}

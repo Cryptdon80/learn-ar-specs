@@ -1,3 +1,9 @@
+## 2026-12-26, own hamburger restored
+
+- Removed the green navigation panel and menu-full.css. Mobile hamburger opens Knotwise own white full-screen accordion menu: Learn, Glasses, Proof, search, close, twin coach and Lens CTAs, all 7 current links.
+- Wide screens keep the dark green icon rail with 7 icon links. Header order logo, theme switch, burger rightmost.
+- Lens, 12 knot curriculum, coach, 3D, contrast fix and clean copy preserved.
+
 # Changelog
 
 ## 2026-12-25, review fixes
